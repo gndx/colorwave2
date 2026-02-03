@@ -178,77 +178,63 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#f6f1ea]">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-40 top-10 h-80 w-80 rounded-full bg-[radial-gradient(circle_at_center,_#ffb86c,_transparent_65%)] blur-3xl opacity-70" />
-        <div className="absolute right-0 top-24 h-96 w-96 rounded-full bg-[radial-gradient(circle_at_center,_#7dd3fc,_transparent_65%)] blur-3xl opacity-70" />
-        <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-[radial-gradient(circle_at_center,_#86efac,_transparent_65%)] blur-3xl opacity-60" />
-      </div>
-
-      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pb-20 pt-16 sm:px-10">
-        <header className="flex flex-col gap-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#141414] text-white">
-              <span className="font-serif text-xl">C</span>
+    <div className="min-h-screen bg-zinc-50">
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 pb-20 pt-16">
+        <header className="flex flex-col items-center gap-6 text-center">
+          <div className="flex flex-col items-center gap-3">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-black text-white">
+              <span className="text-2xl font-semibold">C</span>
             </div>
             <div>
-              <p className="font-serif text-2xl text-[#141414]">ColorWave</p>
-              <p className="text-sm uppercase tracking-[0.32em] text-[#525252]">
+              <p className="text-3xl font-semibold text-black">ColorWave</p>
+              <p className="text-xs uppercase tracking-[0.36em] text-zinc-500">
                 Generador de paletas
               </p>
             </div>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,_1.1fr)_minmax(0,_0.9fr)] lg:items-end">
-            <div className="flex flex-col gap-5">
-              <h1 className="font-serif text-4xl leading-tight text-[#141414] sm:text-5xl">
-                Convierte cualquier palabra en una paleta lista para usar.
-              </h1>
-              <p className="max-w-xl text-lg leading-relaxed text-[#4b4b4b]">
-                Escribe una palabra, color o frase y ColorWave interpreta el
-                concepto para crear combinaciones armónicas con cinco tonos
-                listos para proyectos creativos.
-              </p>
-            </div>
+          <p className="max-w-2xl text-base leading-relaxed text-zinc-600">
+            Convierte palabras, colores o frases en paletas armoniosas listas
+            para usar en segundos.
+          </p>
 
-            <div className="rounded-3xl border border-black/10 bg-white/70 p-6 shadow-[0_20px_60px_-40px_rgba(0,0,0,0.4)] backdrop-blur">
-              <p className="text-sm uppercase tracking-[0.2em] text-[#6b6b6b]">
-                Ingreso
-              </p>
-              <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                <input
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Ej. Apple, arena, rojo miel"
-                  className="h-12 flex-1 rounded-full border border-black/15 bg-white px-5 text-base text-[#141414] shadow-sm outline-none transition focus:border-black/50"
-                />
-                <button
-                  type="button"
-                  onClick={handleGenerate}
-                  className="h-12 rounded-full bg-[#141414] px-7 text-sm font-semibold uppercase tracking-[0.2em] text-white transition hover:-translate-y-0.5 hover:bg-black"
-                >
-                  Generar
-                </button>
-              </div>
-              <p className="mt-4 text-sm text-[#6b6b6b]">
-                Basado en: <span className="font-semibold">{activeQuery}</span>
-              </p>
+          <div className="w-full max-w-3xl rounded-3xl border border-black/10 bg-white p-6 shadow-[0_20px_60px_-40px_rgba(0,0,0,0.25)]">
+            <p className="text-sm uppercase tracking-[0.2em] text-zinc-500">
+              Ingreso
+            </p>
+            <div className="mt-4 flex w-full flex-col gap-3 sm:flex-row">
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Ej. Apple, arena, rojo miel"
+                className="h-12 w-full flex-1 rounded-full border border-black/15 bg-white px-5 text-base text-black shadow-sm outline-none transition focus:border-black/50"
+              />
+              <button
+                type="button"
+                onClick={handleGenerate}
+                className="h-12 w-full rounded-full bg-black px-7 text-sm font-semibold uppercase tracking-[0.2em] text-white transition hover:-translate-y-0.5 hover:bg-zinc-900 sm:w-auto"
+              >
+                Generar
+              </button>
             </div>
+            <p className="mt-4 text-sm text-zinc-500">
+              Basado en: <span className="font-semibold">{activeQuery}</span>
+            </p>
           </div>
         </header>
 
         <section className="flex flex-col gap-8">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h2 className="font-serif text-3xl text-[#141414]">
+              <h2 className="text-2xl font-semibold text-black">
                 Paletas sugeridas
               </h2>
-              <p className="text-base text-[#5f5f5f]">
+              <p className="text-sm text-zinc-500">
                 Seis rutas cromaticas para elegir o combinar.
               </p>
             </div>
             {copiedHex ? (
-              <span className="rounded-full border border-black/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#141414]">
+              <span className="rounded-full border border-black/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-black">
                 Copiado {copiedHex}
               </span>
             ) : null}
@@ -258,18 +244,18 @@ export default function Home() {
             {palettes.map((palette) => (
               <div
                 key={palette.name}
-                className="rounded-3xl border border-black/10 bg-white/80 p-6 shadow-[0_20px_50px_-40px_rgba(0,0,0,0.5)] backdrop-blur"
+                className="rounded-3xl border border-black/10 bg-white p-6 shadow-[0_20px_50px_-40px_rgba(0,0,0,0.35)]"
               >
                 <div className="mb-4 flex items-center justify-between">
                   <div>
-                    <h3 className="font-serif text-2xl text-[#141414]">
+                    <h3 className="text-xl font-semibold text-black">
                       {palette.name}
                     </h3>
-                    <p className="text-sm text-[#6b6b6b]">
+                    <p className="text-sm text-zinc-500">
                       {palette.description}
                     </p>
                   </div>
-                  <span className="rounded-full bg-black/5 px-3 py-1 text-xs uppercase tracking-[0.18em] text-[#3b3b3b]">
+                  <span className="rounded-full bg-black/5 px-3 py-1 text-xs uppercase tracking-[0.18em] text-zinc-700">
                     {palette.colors.length} colores
                   </span>
                 </div>
@@ -286,10 +272,10 @@ export default function Home() {
                         className="h-20 w-full rounded-xl"
                         style={{ backgroundColor: hex }}
                       />
-                      <span className="text-xs font-semibold tracking-[0.12em] text-[#2f2f2f]">
+                      <span className="text-xs font-semibold tracking-[0.12em] text-zinc-800">
                         {hex}
                       </span>
-                      <span className="text-[11px] uppercase tracking-[0.18em] text-[#7a7a7a] opacity-0 transition group-hover:opacity-100">
+                      <span className="text-[11px] uppercase tracking-[0.18em] text-zinc-500 opacity-0 transition group-hover:opacity-100">
                         Click para copiar
                       </span>
                     </button>
